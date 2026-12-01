@@ -17,6 +17,12 @@ from 2009 through 2023, how does the availability of hospitalization
 information differ across drinking water, treated recreational water,
 and untreated recreational water?
 
+A CDC analysis of drinking-water outbreaks summarized hospitalizations
+when those data were available and noted that reporting capacity varied
+by jurisdiction ([Kunz et al. 2024](#ref-Kunz2024)). This motivates
+checking how often hospitalization status is recorded across water
+exposure types.
+
 I will use `waterborne` from the course `finalproject` package, an
 extract of the CDC National Outbreak Reporting System. The unit of
 analysis is one reported outbreak. I will keep records whose primary
@@ -43,6 +49,12 @@ available records may overrepresent severe illness.
 **Research question.** Among adults aged 20 and older with a positive
 NHANES examination weight in 2009–2012, how does the percentage with a
 missing systolic blood pressure reading vary by age group?
+
+The 2009–2010 NHANES blood pressure methodology study found that some
+eligible participants had no blood pressure measurements ([Ostchega et
+al. 2012](#ref-Ostchega2012)). Checking who has a reading helps
+interpret how well the available measurements represent adults in each
+age group.
 
 I will use `NHANESraw` from the NHANES R package, which includes data
 from the 2009–2010 and 2011–2012 survey cycles and retains the survey
@@ -73,3 +85,16 @@ guidance](https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx)
 The pkgdown site will contain both vignettes, with reproducible R
 functions for repeated summaries, tables and plots of missingness, and a
 discussion of the findings and limitations for each dataset.
+
+## References
+
+Kunz, Jasen M., Hannah Lawinger, Shanna Miko, et al. 2024. “Surveillance
+of Waterborne Disease Outbreaks Associated with Drinking Water — United
+States, 2015–2020.” *MMWR Surveillance Summaries* 73 (1): 1–23.
+<https://doi.org/10.15585/mmwr.ss7301a1>.
+
+Ostchega, Yechiam, Guangyu Zhang, Paul Sorlie, et al. 2012. “Blood
+Pressure Randomized Methodology Study Comparing Automatic Oscillometric
+and Mercury Sphygmomanometer Devices: National Health and Nutrition
+Examination Survey, 2009–2010.” *National Health Statistics Reports*,
+no. 59: 1–15. <https://pubmed.ncbi.nlm.nih.gov/24984529/>.
