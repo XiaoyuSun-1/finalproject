@@ -2,6 +2,10 @@
 title: "Missing outcomes in public health surveillance and surveys"
 author: "Xiaoyu Sun"
 date: 2026-11-18
+vignette: >
+  %\VignetteIndexEntry{Missing outcomes in public health surveillance and surveys}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
 bibliography: refs.bib
 ---
 

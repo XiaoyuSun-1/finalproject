@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>BST 260 Final Project • finalproject</title>
+<title>Missing Outcomes in Public Health Surveillance and Surveys • finalproject</title>
 <script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="BST 260 Final Project">
-<meta name="description" content="Provides the R package for the Fall 2026 BST 260 final project. It includes the public health datasets bundled in the course template. The accompanying pkgdown site hosts the project materials.">
-<meta property="og:description" content="Provides the R package for the Fall 2026 BST 260 final project. It includes the public health datasets bundled in the course template. The accompanying pkgdown site hosts the project materials.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Missing Outcomes in Public Health Surveillance and Surveys">
+<meta name="description" content="Compares hospitalization reporting across water exposure groups in CDC outbreak records and estimates missing systolic blood pressure measurements by age in NHANES using survey weights.">
+<meta property="og:description" content="Compares hospitalization reporting across water exposure groups in CDC outbreak records and estimates missing systolic blood pressure measurements by age in NHANES using survey weights.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -35,7 +35,9 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/proposal.html">Missing outcomes in public health surveillance and surveys</a></li>
+<li><a class="dropdown-item" href="articles/blood-pressure.html">Who is missing a blood pressure reading?</a></li>
+    <li><a class="dropdown-item" href="articles/proposal.html">Missing outcomes in public health surveillance and surveys</a></li>
+    <li><a class="dropdown-item" href="articles/waterborne.html">Which waterborne outbreaks have hospitalization information?</a></li>
   </ul>
 </li>
       </ul>
@@ -58,18 +60,36 @@
 <div class="section level2">
 <h2 id="missing-outcomes-in-public-health-surveillance-and-surveys">Missing outcomes in public health surveillance and surveys<a class="anchor" aria-label="anchor" href="#missing-outcomes-in-public-health-surveillance-and-surveys"></a>
 </h2>
-<p>This project asks who is represented when a public health outcome is missing. It examines two course datasets:</p>
-<ul>
-<li>
-<strong>CDC waterborne outbreak reports.</strong> Compare how often hospitalization status is recorded for drinking water, treated recreational water, and untreated recreational water outbreaks reported from 2009 through 2023.</li>
-<li>
-<strong>NHANES 2009–2012.</strong> Compare the survey-weighted percentage of adults with missing systolic blood pressure readings across age groups and examine how reweighting the available readings changes the estimated mean blood pressure.</li>
-</ul>
-<h3>How often did outbreak reports include hospitalization status?</h3>
-<p>Among U.S. outbreaks reported from 2009 to 2023, hospitalization status was known for at least one person in 84.1% of untreated recreational water outbreaks and 92.5% of drinking water outbreaks. These percentages describe reporting completeness. A report can count even when nobody was hospitalized.</p>
-<p><img class="img-fluid" src="reporting.png" alt="Reports with hospitalization information by exposure. Drinking water 405 of 438, treated recreational water 511 of 560, untreated recreational water 148 of 176."></p>
-<p>This comparison includes only outbreaks assigned to one of the three exposure groups. Percentages are unadjusted for year. <a href="https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data">CDC data and field definitions</a></p>
-<p>The <a href="https://xiaoyusun-1.github.io/finalproject/articles/proposal.html">proposal</a> describes the data sources and planned analyses. Results will appear in two analysis vignettes on the <a href="https://xiaoyusun-1.github.io/finalproject/">project site</a>.</p>
+<p>In an outbreak report, zero hospitalizations and missing hospitalization information have different meanings. In a health survey, leaving out participants without a blood pressure reading can change the estimated mean. I studied how often information was missing in each dataset and how much the results changed after adjustment.</p>
+<div class="section level3">
+<h3 id="hospitalization-reporting-in-waterborne-outbreaks">Hospitalization reporting in waterborne outbreaks<a class="anchor" aria-label="anchor" href="#hospitalization-reporting-in-waterborne-outbreaks"></a>
+</h3>
+<p>Among U.S. outbreaks reported to CDC from 2009 through 2023, 148 of 176 outbreaks linked to untreated recreational water (84.09091%) had hospitalization information for at least one person. The corresponding figure for drinking water was 405 of 438 (92.46575%). The difference persisted after adjustment for year.</p>
+<div class="float">
+<img src="reference/figures/reporting.png" alt="Percentage of outbreak reports with hospitalization information. Drinking water 92.46575%, treated recreational water 91.25%, untreated recreational water 84.09091%."><div class="figcaption">Percentage of outbreak reports with hospitalization information. Drinking water 92.46575%, treated recreational water 91.25%, untreated recreational water 84.09091%.</div>
+</div>
+<p><a href="https://xiaoyusun-1.github.io/finalproject/articles/waterborne.html">See the comparison by year</a> or check the <a href="https://data.cdc.gov/Foodborne-Waterborne-and-Related-Diseases/NORS/5xkq-dg7x/about_data" class="external-link">CDC field definitions</a>.</p>
+</div>
+<div class="section level3">
+<h3 id="missing-blood-pressure-readings-in-nhanes">Missing blood pressure readings in NHANES<a class="anchor" aria-label="anchor" href="#missing-blood-pressure-readings-in-nhanes"></a>
+</h3>
+<p>In the 2009–2012 NHANES sample, younger adults were more likely to be missing a systolic blood pressure reading. The weighted percentage was 5.217116% at ages 20–39 and 3.224602% at ages 60 and older. Reweighting the available readings by age group, sex and survey cycle reduced the estimated mean by 0.07493385 mm Hg.</p>
+<p><a href="https://xiaoyusun-1.github.io/finalproject/articles/blood-pressure.html">See the blood pressure analysis</a> or read about the <a href="https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx" class="external-link">NHANES survey weights</a>.</p>
+</div>
+<div class="section level3">
+<h3 id="project-materials">Project materials<a class="anchor" aria-label="anchor" href="#project-materials"></a>
+</h3>
+<p>The <a href="https://xiaoyusun-1.github.io/finalproject/articles/proposal.html">original proposal</a> describes the questions I started with. The <a href="https://github.com/XiaoyuSun-1/finalproject" class="external-link">repository</a> contains the R functions and Quarto articles. To rebuild the site, install the package dependencies listed in DESCRIPTION, including Suggested packages, and Quarto. From the project folder, run the following in R.</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"."</span>, repos <span class="op">=</span> <span class="cn">NULL</span>, type <span class="op">=</span> <span class="st">"source"</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/source.html" class="external-link">source</a></span><span class="op">(</span><span class="st">"inst/scripts/reporting-chart.R"</span><span class="op">)</span></span>
+<span><span class="fu">pkgdown</span><span class="fu">::</span><span class="fu"><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">build_site</a></span><span class="op">(</span>install <span class="op">=</span> <span class="cn">FALSE</span>, preview <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="ai-use">AI use<a class="anchor" aria-label="anchor" href="#ai-use"></a>
+</h3>
+<p>I used ChatGPT to refine the wording of the report and debug the R code.</p>
+</div>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">

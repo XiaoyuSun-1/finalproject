@@ -1,16 +1,17 @@
 Package: finalproject
-Title: BST 260 Final Project
+Title: Missing Outcomes in Public Health Surveillance and Surveys
 Version: 0.0.3
 Authors@R:
     person(given = "Xiaoyu",
            family = "Sun",
            role = c("aut", "cre"),
            email = "157429620+XiaoyuSun-1@users.noreply.github.com")
-Description: Provides the R package for the Fall 2026 BST 260 final project.
-    It includes the public health datasets bundled in the course template.
-    The accompanying pkgdown site hosts the project materials.
+Description: Compares hospitalization reporting across water exposure groups
+    in CDC outbreak records and estimates missing systolic blood pressure
+    measurements by age in NHANES using survey weights.
 Depends: R (>= 4.5.0)
-Suggests: knitr, testthat, rmarkdown, pkgdown, quarto
+Imports: survey
+Suggests: knitr, rmarkdown, pkgdown, quarto, NHANES, ggplot2, dplyr
 License: file LICENSE
 VignetteBuilder: quarto
 Encoding: UTF-8

@@ -2,12 +2,9 @@
 
 ## All functions
 
-- [`cdcfiremort`](https://xiaoyusun-1.github.io/finalproject/reference/cdcfiremort.md)
-  : data from CDC on rates of mortality by firearm by state by year
-- [`cdcmurd`](https://xiaoyusun-1.github.io/finalproject/reference/cdcmurd.md)
-  : data from CDC on homicide rates by state by year
-- [`gunleg`](https://xiaoyusun-1.github.io/finalproject/reference/gunleg.md)
-  : data from RAND corporation on historical record of state
-  legislatures actions on firearms control
+- [`bp_summary()`](https://xiaoyusun-1.github.io/finalproject/reference/bp_summary.md)
+  : Survey-weighted percentages of missing blood pressure readings
 - [`waterborne`](https://xiaoyusun-1.github.io/finalproject/reference/waterborne.md)
   : data from CDC on waterborne and foodborne illness events
+- [`waterborne_summary()`](https://xiaoyusun-1.github.io/finalproject/reference/waterborne_summary.md)
+  : Hospitalization reporting by water exposure
